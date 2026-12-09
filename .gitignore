@@ -1,0 +1,4 @@
+# Created by the labs at run time
+*.log
+.ipynb_checkpoints/
+__pycache__/
