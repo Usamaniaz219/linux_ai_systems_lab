@@ -1,0 +1,3 @@
+# Only for the repository checks in tests/; the labs themselves need just jupyterlab.
+nbformat>=5.10
+pytest>=8.0
