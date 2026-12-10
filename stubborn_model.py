@@ -7,7 +7,7 @@ def ignore_sigterm(signum, frame):
 
 signal.signal(signal.SIGTERM, ignore_sigterm)
 
-print("AI Model Worker Started")
+print(f"AI Model Worker Started")
 print(f"PID: {os.getpid()}")
 
 while True:

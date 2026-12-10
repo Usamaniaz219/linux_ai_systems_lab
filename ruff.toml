@@ -1,3 +1,0 @@
-[lint.per-file-ignores]
-# Notebook cells re-import modules on purpose so each cell can be run on its own.
-"*.ipynb" = ["F811"]
