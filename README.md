@@ -1,5 +1,7 @@
 # Linux AI Systems Lab
 
+[![CI](https://github.com/Usamaniaz219/linux_ai_systems_lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Usamaniaz219/linux_ai_systems_lab/actions/workflows/ci.yml)
+
 Seven hands-on Linux incident labs for engineers who run AI/ML services: inference APIs, training jobs, RAG pipelines and background workers. Each lab recreates one production problem on purpose, then works through it the same way: **reproduce → collect evidence → find the root cause → fix → verify.**
 
 | # | Lab | The incident | Tools practiced | Recorded run |
@@ -25,6 +27,22 @@ Lab 05 uses [`stubborn_model.py`](stubborn_model.py), a stand-in inference worke
 python3 -m venv .venv && source .venv/bin/activate
 pip install jupyterlab
 jupyter lab
+```
+
+## Checks
+
+CI checks the repository on every push and pull request. It never runs the labs themselves, since they load the CPU, fill the disk and use `sudo`. It verifies that:
+
+- every notebook is valid against the Jupyter notebook schema
+- the lab table above lists every notebook, its links resolve, and the "Recorded run" column matches which notebooks have saved output
+- `stubborn_model.py` survives `SIGTERM` and stops on `SIGKILL`, as lab 05 expects
+- the Python code in the script and notebooks passes ruff
+
+To run the same checks locally:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -v
 ```
 
 ## License
